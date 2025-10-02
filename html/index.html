@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="aQXiajo__400x400.jpg">
+<meta charset="utf-8" />
+<!-- <meta name="viewport" content="width=device-width,initial-scale=1" /> -->
+<title>AUREA Luxury Perfumes</title>
+<!-- <meta name="description" content="Aurea - Luxury perfume boutique demo (HTML/CSS/JS single file)" /> -->
+<link href="c:\Users\IBRAHIM\Desktop\images.jpg" rel="stylesheet">
+
+<style>
+  :root{
+    --black:#cca3a3;
+    --bg:#0b0b0b;
+    --gold:#d13765a4;
+    --muted:#f0ecec;
+    --glass: rgba(236, 230, 235, 0.986);
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-appley-stem,Segoe UI,Roboto,'Helvetica Neue',Arial;
+    background:var(--bg);
+    color:#d4a509;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-y:scroll;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;left:0;right:0;top:0;z-index:120;
+    padding:14px 22px;
+    transition:backdrop-filter .28s ease, background .28s ease, transform .24s ease;
+    display:flex;align-items:center;justify-content:center;
+    pointer-events:auto;
+  }
+  .nav-wrap{width:100%;max-width:var(--maxw);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:'Playfair Display',serif;color:var(--gold);letter-spacing:2px;font-size:20px}
+  nav{display:flex;gap:20px;align-items:center}
+  nav a{color:rgba(255,255,255,0.9);text-decoration:none;font-size:15px;position:relative;padding:6px 0}
+  nav a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+  nav a:hover::after{transform:scaleX(1)}
+  .icons{display:flex;gap:12px;align-items:center}
+  .icon-btn{background:transparent;border:0;color:#fff;padding:6px;border-radius:8px;cursor:pointer}
+  .cart-badge{background:var(--gold);color:#030303;padding:2px 7px;border-radius:999px;font-size:12px;margin-left:6px}
+
+  /* header glass when scrolled */
+  header.scrolled{background:linear-gradient(180deg, rgba(95, 83, 93, 0.85), rgba(35, 33, 36, 0.75));backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:97vh;
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;padding:90px 10px;
+  }
+  /* layered backgrounds */
+  .hero .layer{
+    position:absolute;inset:0;pointer-events:none;background-position:center;background-size:cover;
+    transition:transform .9.0s linear;
+  }
+  .hero .photo{
+    background-image:url('5.jpg');
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-position:center center;
+    width:100%;
+    height:100%;
+    min-height:350px;
+    min-width:100vw;
+    transform:none;
+  }
+  .hero {background:radial-gradient(ellipse at 30% 30%, rgba(212,175,55,0.06), transparent 10%),
+                radial-gradient(ellipse at 70% 70%, rgba(212, 10, 10, 0.301), transparent 25%);mix-blend-mode:screen;opacity:.95}
+  .hero .overlay{background:linear-gradient(180deg, rgba(92, 23, 23, 0.25), rgba(131, 4, 4, 0.363))}
+
+  .hero-inner{
+    position:relative;z-index:10;text-align:center;max-width:var(--maxw);padding:36px;border-radius:18px;
+  }
+  .eyebrow{color:var(--gold);font-family:'Playfair Display',serif;letter-spacing:1px;font-size:13px;margin-bottom:10px;opacity:0.95}
+  .hero-title{font-family:'Playfair Display',serif;font-size:48px;line-height:1.02;margin:0 0 12px;text-shadow:0 18px 40px rgba(0,0,0,0.6)}
+  .hero-lead{color:var(--muted);margin:0 0 18px;font-size:20px}
+  .hero-ctas{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    padding:14px 32px;
+    border-radius:18px;
+    border:1.5px solid rgba(255,255,255,0.18);
+    background:rgba(255,255,255,0.10);
+    color:var(--gold);
+    cursor:pointer;
+    font-weight:700;
+    letter-spacing:.4px;
+    box-shadow:0 4px 32px 0 rgba(255,255,255,0.10), 0 1.5px 8px 0 rgba(212,55,101,0.10);
+    backdrop-filter:blur(8px) saturate(1.2);
+    -webkit-backdrop-filter:blur(8px) saturate(1.2);
+    position:relative;
+    overflow:hidden;
+    transition:transform .22s, box-shadow .22s, border .22s, background .22s;
+  }
+  .btn:before {
+    content: '';
+    position: absolute;
+    left: -60%;
+    top: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.01) 100%);
+    transform: skewX(-24deg);
+    filter: blur(1.5px);
+    pointer-events: none;
+    animation: btnshine 6.2s linear infinite;
+  }
+  @keyframes btnshine {
+    0% { left: -60%; }
+    60% { left: 120%; }
+    100% { left: 120%; }
+  }
+  .btn:hover{
+    background:rgba(255,255,255,0.18);
+    border:1.5px solid var(--gold);
+    box-shadow:0 8px 32px 0 rgba(255,255,255,0.18), 0 2px 12px 0 rgba(212,55,101,0.18);
+    color:#fff;
+    transform:translateY(-3px) scale(1.04);
+  }
+  .btn:focus{outline:2px solid rgba(212,175,55,0.12)}
+  .btn:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(212,175,55,0.06)}
+  .btn.alt{background:rgba(255,255,255,0.02);color:#fff;border:1px solid rgba(255,255,255,0.04)}
+
+  /* floating bottle unique */
+  .bottle-float{
+    position:absolute;right:8%;bottom:6%;width:280px;height:420px;background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder');
+    background-size:contain;background-repeat:no-repeat;background-position:center;
+    transform-origin:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,0.6));animation:float 6s ease-in-out infinite;z-index:9;
+  }
+  @keyframes float{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+
+  .hero-scroll{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;color:var(--muted);font-size:13px;z-index:11}
+
+  /* ---------- Section container ---------- */
+  .container{max-width:var(--maxw);margin:0 auto;padding:60px 20px}
+
+  /* ---------- Best sellers (spotlight grid) ---------- */
+  .spotlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+  .spot-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:18px;position:relative;overflow:visible;border:1px solid rgba(255,255,255,0.03)}
+  .spot-art{height:320px;border-radius:12px;background-size:contain;background-position:center;background-repeat:no-repeat;display:flex;align-items:flex-end;justify-content:center;transition:transform .5s cubic-bezier(.2,.9,.2,1), box-shadow .4s}
+  .spot-card:hover .spot-art{transform:translateY(-12px) rotate(-2deg);box-shadow:0 30px 60px rgba(0,0,0,0.7)}
+  .spot-meta{padding:12px}
+  .price{font-weight:800}
+  .spot-badge{position:absolute;left:14px;top:14px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0.2));color:#080808;padding:6px 10px;border-radius:10px;font-weight:700;font-size:13px}
+
+  /* pop-out hover: image extends outside card */
+  .popout{overflow:visible}
+  .popout .spot-art{position:relative;z-index:3}
+
+  /* ---------- Collections slider ---------- */
+  .collections-wrap{position:relative;margin-top:12px;overflow:hidden}
+  .collections-track{display:flex;gap:14px;will-change:transform;transform:translateX(0)}
+  .col-card{min-width:360px;border-radius:12px;overflow:hidden;position:relative}
+  .col-bg{
+    height:200px;
+    background-size:cover;
+    background-position:center;
+    width:100%;
+    transition:height 0.3s;
+  }
+  @media (max-width:980px){
+    .col-card{min-width:70vw !important;}
+    .col-bg{height:140px;}
+  }
+  @media (max-width:640px){
+    .col-card{min-width:92vw !important;}
+    .col-bg{height:100px;}
+  }
+  .col-meta{position:absolute;left:18px;bottom:18px;color:white;font-family:'Playfair Display',serif;font-size:20px;letter-spacing:0.4px}
+  .col-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.45));opacity:0.95}
+
+  /* slider arrows */
+  .slider-controls{position:absolute;right:12px;top:8px;display:flex;gap:8px;z-index:6}
+  .arrow{background:var(--glass);border-radius:10px;padding:8px;cursor:pointer;border:1px solid rgba(155, 20, 20, 0.03)}
+
+  /* ---------- About (split) ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  .about-image{height:420px;border-radius:16px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .about-image::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg, rgba(212,175,55,0.06), transparent)}
+  .about-text p{color:var(--muted)}
+
+  /* ---------- Lifestyle video strip ---------- */
+  .video-strip{height:320px;border-radius:12px;overflow:hidden;position:relative}
+  .video-strip video{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(.9) saturate(1.05)}
+
+  /* ---------- Testimonials (carousel) ---------- */
+  .test-row{display:flex;gap:16px;overflow:hidden}
+  .test-card{min-width:340px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px}
+  .avatar{width:44px;height:44px;border-radius:50%;background:#1d1d1d;display:inline-flex;align-items:center;justify-content:center;margin-right:10px;font-weight:700}
+
+  /* ---------- Offer shimmer ---------- */
+  .offer{
+    margin-top:8px;padding:20px;border-radius:12px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+    background:linear-gradient(90deg, rgba(212,175,55,0.03), rgba(212,175,55,0.01));
+  }
+  .offer::before{content:'';position:absolute;left:-150%;top:0;width:180%;height:100%;background:linear-gradient(90deg, transparent, rgba(212,175,55,0.18), transparent);transform:skewX(-12deg);animation:shine 3.6s linear infinite}
+  @keyframes shine{0%{left:-160%}100%{left:160%}}
+
+  /* ---------- Blog magazine ---------- */
+  .mag-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+  .mag-main{background:#0f0f0f;border-radius:12px;padding:12px}
+  .mag-side{display:flex;flex-direction:column;gap:12px}
+
+  /* ---------- Newsletter big ---------- */
+  .newsletter{margin-top:20px;padding:28px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));text-align:center;position:relative}
+  .newsletter input{padding:12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;min-width:320px}
+  .newsletter button{margin-left:10px;padding:12px 18px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+
+  /* ---------- Footer ---------- */
+  footer{padding:36px 20px;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:28px}
+  .fcols{max-width:var(--maxw);margin:0 auto;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+
+  /* ---------- small screens ---------- */
+  @media (max-width:980px){
+    .spotlight-grid{grid-template-columns:repeat(2,1fr)}
+    .collections-track{gap:12px}
+    .mag-grid{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .bottle-float{display:none}
+  }
+  @media (max-width:640px){
+    nav{display:none}
+    .hero-title{font-size:28px}
+    .spotlight-grid{grid-template-columns:1fr}
+    header{padding:10px}
+    .hero{min-height:76vh}
+    .collections-track{gap:10px}
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<header id="pageHeader" class="">
+  <div class="nav-wrap">
+    <div style="display:flex;align-items:center;gap:18px">
+      <div class="brand">AUREA</div>
+      <nav aria-label="Primary">
+        <a href="#">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#collections">Collections</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="icons">
+      <button class="icon-btn" title="Search">🔍</button>
+      <button class="icon-btn" title="Wishlist">🤍</button>
+      <button class="icon-btn" title="Cart">👜 <span class="cart-badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" aria-label="Hero">
+  <div class="layer photo"></div>
+  <div class="layer mist"></div>
+  <div class="layer overlay"></div>
+
+  <div class="hero-inner">
+    <!-- <div class="eyebrow">NEW COLLECTION</div> -->
+    <h1 class="hero-title">Experience the Essence of Luxury</h1>
+    <p class="hero-lead">Signature perfumes handcrafted with rare accords & timeless presence.</p>
+    <div class="hero-ctas">
+      <button class="btn" id="ctaShop">Shop Best Sellers</button>
+      <button class="btn alt" id="ctaCollections">View Collections</button>
+    </div>
+  </div>
+
+  <!-- <div class="bottle-float" aria-hidden="true"></div> -->
+  <div class="hero-scroll">Scroll ↓</div>
+</section>
+
+<!-- SHOP / BEST SELLERS -->
+<section class="container" id="shop" aria-label="Best sellers">
+  <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin:0 0 8px">Best Sellers</h2>
+  <p style="color:var(--muted);margin:0 0 18px">Curated highlights customer favorites & staff picks.</p>
+
+  <div class="spotlight-grid" id="spotGrid">
+    <!-- product cards injected by JS -->
+  </div>
+</section>
+
+<!-- COLLECTIONS slider -->
+<section class="container" id="collections" aria-label="Collections">
+  <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin:0 0 8px">Collections</h2>
+  <p style="color:var(--muted);margin:0 0 18px">Select a mood. Discover a collection.</p>
+
+  <div class="collections-wrap">
+    <div class="slider-controls">
+      <div class="arrow" id="colPrev" title="Previous">◀</div>
+      <div class="arrow" id="colNext" title="Next">▶</div>
+    </div>
+    <div class="collections-track" id="collectionsTrack">
+      <!-- collections injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="container" id="about" aria-label="About">
+  <div class="split">
+    <div class="about-image" style="background-image:url('heero.jpg')"></div>
+    <div class="about-text">
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin:0 0 8px">Our Story</h2>
+      <p class="section-sub" style="margin:0 0 12px;color:var(--muted)">We handcraft perfumes using rare ingredients sourced globally. Each bottle is designed to become part of your ritual subtle, long-lasting, refined.</p>
+      <p style="color:var(--muted)">Founded by a perfumer who blends heritage with modern artistry. Our atelier focuses on balance and lasting impression scents that speak softly but unmistakably.</p>
+      <div style="margin-top:16px"><button class="btn" onclick="alert('Visit our Atelier (demo)')">Visit the Atelier</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO / LIFESTYLE -->
+<section class="container" aria-label="Lifestyle">
+  <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin:0 0 8px">The Aura Lifestyle</h2>
+  <p style="color:var(--muted);margin:0 0 18px">A glimpse into the moments our scents inhabit.</p>
+  <div class="video-strip" style="border-radius:12px;overflow:hidden">
+    <!-- muted looped footage from unsplash source (if unavailable shows dark area) -->
+    <video autoplay muted loop playsinline poster="" style="background:#070707">
+      <source src="videoper.mp4" type="video/mp4">
+      <!-- fallback: blurred background image -->
+      <div style="width:100%;height:320px;background-image:url('https://images.unsplash.com/photo-1520303412331-3e8a9e6b2b4a?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder');background-size:cover"></div>
+    </video>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="container" aria-label="Testimonials">
+  <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin:0 0 8px">Testimonials</h2>
+  <p style="color:var(--muted);margin:0 0 18px">What our customers love</p>
+  <div style="position:relative">
+    <div class="test-row" id="testRow">
+      <!-- injected -->
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="container" aria-label="Offer">
+  <div class="offer" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:6px"><strong>Exclusive Limited Edition — 20% Off</strong></div>
+      <div style="color:var(--muted)">Handcrafted release with rare accords. Limited stock.</div>
+    </div>
+    <div><button class="btn" onclick="alert('Offer shop (demo)')">Shop the Offer</button></div>
+  </div>
+</section>
+
+<!-- BLOG / MAG -->
+<section class="container" aria-label="Journal">
+  <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin:0 0 8px">From The Journal</h2>
+  <p style="color:var(--muted);margin:0 0 18px">Stories, tips & rituals</p>
+
+  <div class="mag-grid">
+    <div class="mag-main">
+      <img src="This hyperrealistic still life photography….jpg" alt="" style="width:80%;height:500px;object-fit:cover;border-radius:70px;margin-bottom:60px;margin-right:50px;margin-left:60px">
+      <h3 style="margin:8px 0 6px">How to Choose Your Signature Scent</h3>
+      <p style="color:var(--muted);margin:0 0 12px">A short guide to selecting fragrances that suit your life and style.</p>
+      <button class="btn alt" onclick="alert('Read article (demo)')">Read More</button>
+    </div>
+    <div class="mag-side">
+      <div style="background:#0f0f0f;padding:12px;border-radius:10px">
+        <h4 style="margin:0 0 8px">Fragrance Layering Tips</h4>
+        <p style="color:var(--muted);margin:0">Simple layering tips to build a unique signature.</p>
+      </div>
+      <div style="background:#0f0f0f;padding:12px;border-radius:10px">
+        <h4 style="margin:0 0 8px">The Oud Collection</h4>
+        <p style="color:var(--muted);margin:0">A short exploration of woody, resinous notes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer style="background:linear-gradient(90deg, #18151a 60%, #2a1d2e 100%);padding:48px 0 24px 0;color:#f0ecec;border-top:1px solid rgba(255,255,255,0.04);margin-top:40px">
+  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:40px 24px;padding:0 24px">
+    <div style="flex:1 1 220px;min-width:200px">
+      <div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:28px;letter-spacing:2px;margin-bottom:10px">AUREA</div>
+      <div style="color:#e0d7c6;opacity:0.85;font-size:15px;line-height:1.6;margin-bottom:18px">Luxury perfumes handcrafted with rare accords. Experience the essence of elegance and sophistication.</div>
+      <div style="display:flex;gap:22px;margin-top:10px">
+  <a href="https://www.instagram.com/ibrahim_saleem_11/?next=%2F" target="_blank" rel="noopener" title="Instagram" style="color:#d13765a4;font-size:32px;text-decoration:none;display:flex;align-items:center;transition:color 0.2s;" onmouseover="this.style.color='#e1306c'" onmouseout="this.style.color='#d13765a4'">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><circle cx="17.5" cy="6.5" r="1.2" fill="#e1306c"/></svg>
+        </a>
+        <a href="https://x.com/your_web_helper" title="Twitter" style="color:#1da1f2;font-size:32px;text-decoration:none;display:flex;align-items:center;transition:color 0.2s;" onmouseover="this.style.color='#0a8ddb'" onmouseout="this.style.color='#1da1f2'">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.4.36a9.09 9.09 0 0 1-2.88 1.1A4.52 4.52 0 0 0 16.11 0c-2.5 0-4.52 2.02-4.52 4.52 0 .35.04.7.11 1.03C7.69 5.4 4.07 3.7 1.64 1.15c-.38.65-.6 1.4-.6 2.2 0 1.52.77 2.86 1.95 3.65A4.48 4.48 0 0 1 .96 6v.06c0 2.13 1.52 3.91 3.54 4.31-.37.1-.76.16-1.16.16-.28 0-.55-.03-.81-.08.55 1.72 2.16 2.97 4.07 3A9.05 9.05 0 0 1 0 19.54a12.8 12.8 0 0 0 6.92 2.03c8.3 0 12.85-6.88 12.85-12.85 0-.2 0-.39-.01-.58A9.22 9.22 0 0 0 23 3z"></path></svg>
+        </a>
+          <!-- <a href="#" title="TikTok" style="color:#d13765a4;font-size:22px;text-decoration:none;display:flex;align-items:center"><span style="font-size:22px">🎵</span></a>
+          <a href="#" title="Facebook" style="color:#d13765a4;font-size:22px;text-decoration:none;display:flex;align-items:center"><span style="font-size:22px">👍</span></a> -->
+      </div>
+    </div>
+    <div style="flex:1 1 120px;min-width:120px">
+      <div style="font-weight:700;font-size:17px;margin-bottom:10px;color:var(--gold)">Quick Links</div>
+      <ul style="list-style:none;padding:0;margin:0;line-height:2">
+        <li><a href="#shop" style="color:#f0ecec;text-decoration:none;opacity:0.85;">Shop</a></li>
+        <li><a href="#about" style="color:#f0ecec;text-decoration:none;opacity:0.85;">About</a></li>
+        <li><a href="#collections" style="color:#f0ecec;text-decoration:none;opacity:0.85;">Collections</a></li>
+        <li><a href="#contact" style="color:#f0ecec;text-decoration:none;opacity:0.85;">Contact</a></li>
+      </ul>
+    </div>
+    <div style="flex:1 1 180px;min-width:180px">
+      <div style="font-weight:700;font-size:17px;margin-bottom:10px;color:var(--gold)">Contact</div>
+      <div style="color:#f0ecec;opacity:0.85;line-height:1.7;font-size:15px">
+        ibrahim2301d@aptechgdn.net<br>
+        +93292252639<br>
+        Karachi, Pakistan
+      </div>
+    </div>
+    <div style="flex:1 1 220px;min-width:200px">
+      <div style="font-weight:700;font-size:17px;margin-bottom:10px;color:var(--gold)">Newsletter</div>
+      <form onsubmit="event.preventDefault();subscribe()" style="display:flex;gap:8px;align-items:center;margin-top:6px">
+        <input type="email" placeholder="Your email" required style="padding:10px 14px;border-radius:999px;border:1px solid #d13765a4;background:rgba(255,255,255,0.04);color:#fff;min-width:120px">
+        <button type="submit" class="btn" style="padding:10px 18px;font-size:15px">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:32px;color:#e0d7c6;opacity:0.7;font-size:14px;letter-spacing:0.5px">© <span id="year"></span> AUREA. All rights reserved.</div>
+</footer>
+
+<!-- TEMPLATES in JS will inject cards -->
+<script>
+  // header scroll behavior
+  const header = document.getElementById('pageHeader');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>30) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+
+  // subtle parallax on hero (mouse)
+  const photo = document.querySelector('.hero .photo');
+  const mist = document.querySelector('.hero .mist');
+  const floatBottle = document.querySelector('.bottle-float');
+  document.addEventListener('mousemove', (e)=>{
+    const x = (e.clientX - window.innerWidth/2) * 0.016;
+    const y = (e.clientY - window.innerHeight/2) * 0.016;
+    if(photo) photo.style.transform = `translate(${x}px, ${y}px) scale(1.04)`;
+    if(mist) mist.style.transform = `translate(${x*0.6}px, ${y*0.6}px)`;
+    if(floatBottle) floatBottle.style.transform = `translate(${x*2}px, ${y*1.1}px)`;
+  });
+
+  // ---------- demo data ----------
+  const PRODUCTS = [
+  {
+    id: 1,
+    name: 'Noir Elixir',
+    sub: '50ml · Eau de Parfum',
+    price: 89,
+    img: 'perfum1.png'
+  },  
+  {
+    id: 3,
+    name: 'Silken Oud',
+    sub: '50ml · Eau de Parfum',
+    price: 99,
+    img: 'perdum3.png'
+  }, 
+  {
+    id: 4,
+    name: 'Citrus Muse',
+    sub: '50ml · Eau de Toilette',
+    price: 69,
+    img: 'perfume4.png'
+  },
+  {
+    id: 5,
+    name: 'Rose Aura',
+    sub: '50ml · Eau de Parfum',
+    price: 79,
+    img: 'perfume2.png'
+  },
+  {
+    id: 6,
+    name: 'Mist Whisper',
+    sub: '50ml · Eau de Toilette',
+    price: 59,
+    img: 'per8.png'
+  },
+  {
+    id: 7,
+    name: 'Amber Veil',
+    sub: '50ml · Eau de Parfum',
+    price: 95,
+    img: 'perf9.png'
+  }
+];
+
+
+  const COLLECTIONS = [
+    {title:'Evening Elegance',img:'1.jpg'},
+    {title:'Daylight Citrus',img:'2.jpg'},
+    {title:'Oriental Oud',img:'7.jpg'},
+    {title:'Floral Whisper',img:'4.jpg'},
+     {title:'Floral Whisper',img:'6.jpg'},
+
+  ];
+
+  const REVIEWS = [
+    {name:'Ibrahim ',stars:5,text:'A lasting scent — compliments every time. Packaging is beautiful.'},
+    {name:'Jon',stars:4.5,text:'Refined and unique. Perfect for evenings out.'},
+    {name:'Sara ',stars:5,text:'Beautiful balance and longevity.'},
+    
+  ];
+
+  // ---------- render Best sellers with unique popout effect ----------
+  const spotGrid = document.getElementById('spotGrid');
+  PRODUCTS.forEach((p, idx)=>{
+    const card = document.createElement('article');
+    card.className = 'spot-card popout';
+    card.innerHTML = `
+      <div class="spot-badge">${idx < 3 ? 'Top' + (idx+1) : 'New'}</div>
+      <div class="spot-art" style="background-image:url('${p.img}')"></div>
+      <div class="spot-meta">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="max-width:70%"><div style="font-weight:800">${p.name}</div><div style="color:var(--muted);font-size:13px">${p.sub}</div></div>
+          <div style="text-align:right"><div class="price">$${p.price}</div><button class="btn alt" style="margin-top:8px" onclick="addToCart(${p.id})">Add</button></div>
+        </div>
+      </div>
+    `;
+    // small hover pop translate to show part outside
+    const art = card.querySelector('.spot-art');
+    art.addEventListener('mouseenter', ()=> art.style.transform = 'translateY(-18px) scale(1.06)');
+    art.addEventListener('mouseleave', ()=> art.style.transform = 'translateY(0) scale(1)');
+    spotGrid.appendChild(card);
+  });
+
+  // ---------- collections slider (simple auto) ----------
+  const colTrack = document.getElementById('collectionsTrack');
+  // duplicate to create loop feel
+  const allCols = [...COLLECTIONS, ...COLLECTIONS];
+  allCols.forEach(c=>{
+    const el = document.createElement('div');
+    el.className = 'col-card';
+    el.innerHTML = `<div class="col-bg" style="background-image:url('${c.img}')"></div><div class="col-overlay"></div><div class="col-meta">${c.title}</div>`;
+    colTrack.appendChild(el);
+  });
+
+  // auto scroll logic
+  let colPos = 0;
+  const colStep = 370; // px per card approx
+  function slideCollections(dir=1){
+    colPos += dir * colStep;
+    // clamp
+    if(colPos < 0) colPos = 0;
+    const max = (colTrack.scrollWidth - colTrack.clientWidth);
+    if(colPos > max) colPos = 0;
+    colTrack.style.transform = `translateX(-${colPos}px)`;
+  }
+  let colInterval = setInterval(()=> slideCollections(1), 2500);
+  document.getElementById('colPrev').addEventListener('click', ()=> { slideCollections(-1); resetColInterval();});
+  document.getElementById('colNext').addEventListener('click', ()=> { slideCollections(1); resetColInterval();});
+  function resetColInterval(){ clearInterval(colInterval); colInterval = setInterval(()=> slideCollections(1), 2500); }
+
+  // ---------- testimonials render + simple scroll ----------
+  const testRow = document.getElementById('testRow');
+  REVIEWS.forEach(r=>{
+    const c = document.createElement('article');
+    c.className='test-card';
+    c.innerHTML = `<div style="display:flex;align-items:center;margin-bottom:8px"><div class="avatar">${r.name.charAt(0)}</div><div><strong>${r.name}</strong><div style="color:var(--muted);font-size:13px">${'★'.repeat(Math.floor(r.stars))}${r.stars%1?'.5':''}</div></div></div><div style="color:var(--muted)">${r.text}</div>`;
+    testRow.appendChild(c);
+  });
+  // auto scroll testimonials
+  let tIndex = 0;
+  setInterval(()=> {
+    tIndex = (tIndex + 1) % REVIEWS.length;
+    testRow.style.transform = `translateX(-${tIndex * 360}px)`;
+    testRow.style.transition = 'transform 700ms ease';
+  }, 3800);
+
+  // ---------- newsletter subscribe demo ----------
+  function subscribe(){
+    const email = document.getElementById('email').value;
+    if(!email) { alert('Please enter an email'); return; }
+    // small toast
+    showToast('Subscribed: ' + email);
+    document.getElementById('email').value = '';
+  }
+  window.subscribe = subscribe;
+
+  // ---------- add to cart (demo) ----------
+  let cartCount = 0;
+  function addToCart(productId){
+    const p = PRODUCTS.find(x=>x.id===productId);
+    if(!p) return;
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    showToast(`${p.name} added to cart`);
+  }
+  window.addToCart = addToCart;
+
+  // ---------- tiny toast helper ----------
+  function showToast(msg){
+    const t = document.createElement('div');
+    t.textContent = msg;
+    Object.assign(t.style,{position:'fixed',right:'18px',bottom:'18px',background:'rgba(14,14,14,0.95)',color:'#fff',padding:'10px 14px',borderRadius:'10px',boxShadow:'0 10px 30px rgba(0,0,0,0.6)',zIndex:9999});
+    document.body.appendChild(t);
+    setTimeout(()=> t.remove(),1700);
+  }
+
+  // CTA scrolls
+  document.getElementById('ctaShop').addEventListener('click', ()=> document.getElementById('shop').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('ctaCollections').addEventListener('click', ()=> document.getElementById('collections').scrollIntoView({behavior:'smooth'}));
+
+  // set year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Accessibility: stop auto-scrolls if user prefers reduced motion
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(reduce.matches){
+    clearInterval(colInterval);
+  }
+
+</script>
+</body>
+</html>
